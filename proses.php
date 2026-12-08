@@ -17,12 +17,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($nama == '') {
         $errors['nama'] = "Nama penuh wajib diisi.";
+    } elseif (preg_match('/[0-9]/', $nama)) {
+        $errors['nama'] = "Nama tidak boleh mengandungi nombor.";
     }
 
     if ($no_kp == '') {
         $errors['no_kp'] = "No. kad pengenalan wajib diisi.";
     } elseif (!preg_match('/^[0-9]{12}$/', $no_kp)) {
-        $errors['no_kp'] = "No. kad pengenalan mesti 12 digit.";
+        $errors['no_kp'] = "No. KP mesti 12 digit dan tidak boleh mengandungi huruf.";
     }
 
     if ($emel == '') {
@@ -34,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($telefon == '') {
         $errors['telefon'] = "No. telefon wajib diisi.";
     } elseif (!preg_match('/^[0-9]{9,11}$/', $telefon)) {
-        $errors['telefon'] = "No. telefon mesti 9 hingga 11 digit.";
+        $errors['telefon'] = "No. telefon mesti 9 hingga 11 digit dan tidak boleh mengandungi huruf.";
     }
 
     if ($tarikh_balik == '') {
