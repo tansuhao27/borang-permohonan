@@ -93,6 +93,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "/"
     );
 
+    $conn = new mysqli("localhost", "root", "", "borangbalikkampung");
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
         header("Location: index.php");
         exit();
     }

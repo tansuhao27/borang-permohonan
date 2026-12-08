@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+$conn = new mysqli("localhost", "root", "", "borangbalikkampung");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 $old = $_SESSION['old'] ?? [];
 unset($_SESSION['old']);
 
