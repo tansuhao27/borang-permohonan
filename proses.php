@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 
 $conn = new mysqli("localhost", "root", "", "borangbalikkampung");
@@ -66,21 +65,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!empty($errors)) {
 
         $_SESSION['errors'] = $errors;
-
         $_SESSION['old'] = $_POST;
 
-        $_SESSION['permohonan'] = [
-        'nama' => $nama,
-        'no_kp' => $no_kp,
-        'emel' => $emel,
-        'telefon' => $telefon,
-        'tarikh_balik' => $tarikh_balik,
-        'tarikh_kembali' => $tarikh_kembali,
-        'destinasi' => $destinasi,
-        'sebab' => $sebab
-        ];
+        $conn->close();
 
-        $data = [
+        header("Location: index.php");
+        exit();
+    }
+
+    $data = [
         'nama' => $nama,
         'no_kp' => $no_kp,
         'emel' => $emel,
@@ -91,6 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         'sebab' => $sebab
     ];
 
+    $_SESSION['permohonan'] = $data;
 
     setcookie(
         "permohonan",
@@ -99,7 +93,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "/"
     );
 
-    $check = $conn->query("SELECT id FROM permohonan WHERE id = 1");
+    $check = $conn->query(
+        "SELECT id FROM permohonan WHERE id = 1"
+    );
+
+    if (!$check) {
+        die("SQL Error: " . $conn->error);
+    }
 
     if ($check->num_rows > 0) {
 
@@ -116,18 +116,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             WHERE id = 1
         ");
 
-        $stmt->bind_param(
-            "ssssssss",
-            $nama,
-            $no_kp,
-            $emel,
-            $telefon,
-            $tarikh_balik,
-            $tarikh_kembali,
-            $destinasi,
-            $sebab
-        );
-
     } else {
 
         $stmt = $conn->prepare("
@@ -136,37 +124,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             tarikh_balik, tarikh_kembali, destinasi, sebab)
             VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
-
-        $stmt->bind_param(
-            "ssssssss",
-            $nama,
-            $no_kp,
-            $emel,
-            $telefon,
-            $tarikh_balik,
-            $tarikh_kembali,
-            $destinasi,
-            $sebab
-        );
     }
 
-    $stmt->execute();
+    if (!$stmt) {
+        die("Prepare Error: " . $conn->error);
+    }
+
+    $stmt->bind_param(
+        "ssssssss",
+        $nama,
+        $no_kp,
+        $emel,
+        $telefon,
+        $tarikh_balik,
+        $tarikh_kembali,
+        $destinasi,
+        $sebab
+    );
+
+    if (!$stmt->execute()) {
+        die("Save Error: " . $stmt->error);
+    }
 
     $stmt->close();
     $conn->close();
-
-        header("Location: index.php");
-        exit();
-    }
 
     header("Location: index.php");
     exit();
 
 } else {
 
+    $conn->close();
+
     header("Location: index.php");
     exit();
-
 }
 
 ?>

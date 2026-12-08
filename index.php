@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+$conn = new mysqli("localhost", "root", "", "borangbalikkampung");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 $data = [];
 
 if (isset($_GET['papar'])) {
@@ -25,12 +31,6 @@ if (isset($_GET['papar'])) {
             $data = $result->fetch_assoc();
         }
     }
-}
-
-$conn = new mysqli("localhost", "root", "", "borangbalikkampung");
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
 }
 
 $old = $_SESSION['old'] ?? [];
@@ -99,7 +99,7 @@ unset($_SESSION['errors']);
         <div class="mb-3">
             <label class="form-label">Email<span class="text-danger">*</span></label>
             <input type="email" name="emel" class="form-control" 
-            value="<?php echo htmlspecialchars($old['emel'] ?? $data['no_kp'] ?? ''); ?>">
+            value="<?php echo htmlspecialchars($old['emel'] ?? $data['emel'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['emel'] ?? ''); ?>
@@ -109,7 +109,7 @@ unset($_SESSION['errors']);
         <div class="mb-3">
             <label class="form-label">No. Telefon<span class="text-danger">*</span></label>
             <input type="text" name="telefon" class="form-control" 
-            value="<?php echo htmlspecialchars($old['telefon'] ?? $data['no_kp'] ?? ''); ?>">
+            value="<?php echo htmlspecialchars($old['telefon'] ?? $data['telefon'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['telefon'] ?? ''); ?>
@@ -119,7 +119,7 @@ unset($_SESSION['errors']);
         <div class="mb-3">
             <label class="form-label">Tarikh Balik<span class="text-danger">*</span></label>
             <input type="date" name="tarikh_balik" class="form-control" 
-            value="<?php echo htmlspecialchars($old['tarikh_balik'] ?? $data['no_kp'] ?? ''); ?>">
+            value="<?php echo htmlspecialchars($old['tarikh_balik'] ?? $data['tarikh_balik'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['tarikh_balik'] ?? ''); ?>
@@ -129,7 +129,7 @@ unset($_SESSION['errors']);
         <div class="mb-3">
             <label class="form-label">Tarikh Kembali<span class="text-danger">*</span></label>
             <input type="date" name="tarikh_kembali" class="form-control" 
-            value="<?php echo htmlspecialchars($old['tarikh_kembali'] ?? $data['no_kp'] ?? ''); ?>">
+            value="<?php echo htmlspecialchars($old['tarikh_kembali'] ?? $data['tarikh_kembali'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['tarikh_kembali'] ?? ''); ?>
@@ -139,7 +139,7 @@ unset($_SESSION['errors']);
         <div class="mb-3">
             <label class="form-label">Destinasi<span class="text-danger">*</span></label>
             <input type="text" name="destinasi" class="form-control" 
-            value="<?php echo htmlspecialchars($old['destinasi'] ?? $data['no_kp'] ?? ''); ?>">
+            value="<?php echo htmlspecialchars($old['destinasi'] ?? $data['destinasi'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['destinasi'] ?? ''); ?>
@@ -148,8 +148,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Sebab Permohonan<span class="text-danger">*</span></label>
-            <textarea name="sebab" class="form-control" rows="3">
-                <?php echo htmlspecialchars($old['sebab'] ?? $data['sebab'] ?? ''); ?></textarea>
+            <textarea name="sebab" class="form-control" rows="3"><?php echo htmlspecialchars($old['sebab'] ?? $data['sebab'] ?? ''); ?></textarea>
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['sebab'] ?? ''); ?>
