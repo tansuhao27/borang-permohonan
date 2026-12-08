@@ -2,6 +2,12 @@
 
 session_start();
 
+$conn = new mysqli("localhost", "root", "", "borangbalikkampung");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama = $_POST['nama'] ?? '';
@@ -93,11 +99,61 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         "/"
     );
 
-    $conn = new mysqli("localhost", "root", "", "borangbalikkampung");
+    $check = $conn->query("SELECT id FROM permohonan WHERE id = 1");
 
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
+    if ($check->num_rows > 0) {
+
+        $stmt = $conn->prepare("
+            UPDATE permohonan SET
+            nama = ?,
+            no_kp = ?,
+            emel = ?,
+            telefon = ?,
+            tarikh_balik = ?,
+            tarikh_kembali = ?,
+            destinasi = ?,
+            sebab = ?
+            WHERE id = 1
+        ");
+
+        $stmt->bind_param(
+            "ssssssss",
+            $nama,
+            $no_kp,
+            $emel,
+            $telefon,
+            $tarikh_balik,
+            $tarikh_kembali,
+            $destinasi,
+            $sebab
+        );
+
+    } else {
+
+        $stmt = $conn->prepare("
+            INSERT INTO permohonan
+            (id, nama, no_kp, emel, telefon,
+            tarikh_balik, tarikh_kembali, destinasi, sebab)
+            VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+
+        $stmt->bind_param(
+            "ssssssss",
+            $nama,
+            $no_kp,
+            $emel,
+            $telefon,
+            $tarikh_balik,
+            $tarikh_kembali,
+            $destinasi,
+            $sebab
+        );
     }
+
+    $stmt->execute();
+
+    $stmt->close();
+    $conn->close();
 
         header("Location: index.php");
         exit();
