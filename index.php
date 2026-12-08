@@ -19,6 +19,20 @@ session_start();
             Borang Permohonan Balik Kampung
         </h1>
 
+         <div class="text-center mb-4">
+
+            <a href="index.php?papar=session" class="btn btn-primary">
+                Session
+            </a>
+
+            <a href="index.php?papar=cookies" class="btn btn-success">
+                Cookies
+            </a>
+
+            <a href="index.php?papar=mysql" class="btn btn-warning">
+                MySQL
+            </a>
+
     </div>
 
 </body>
