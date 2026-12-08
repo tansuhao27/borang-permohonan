@@ -1,5 +1,10 @@
 <?php
 session_start();
+
+$errors = $_SESSION['errors'] ?? [];
+
+unset($_SESSION['errors']);
+
 ?>
 
 <!DOCTYPE html>
@@ -29,57 +34,91 @@ session_start();
                 MySQL
             </a>
 
-    </div>
+        </div>
 
-    <h1 class="text-center mb-4">
+        <h1 class="text-center mb-4">
             Borang Permohonan Balik Kampung
         </h1>
 
-    <form action="proses.php" method="POST">
+        <form action="proses.php" method="POST">
 
         <div class="mb-3">
-            <label class="form-label">Nama Penuh</label>
+            <label class="form-label">Nama Penuh<span class="text-danger">*</span></label>
             <input type="text" name="nama" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['nama'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">No. Kad Pengenalan</label>
+            <label class="form-label">No. Kad Pengenalan<span class="text-danger">*</span></label>
             <input type="text" name="no_kp" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['no_kp'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Email</label>
+            <label class="form-label">Email<span class="text-danger">*</span></label>
             <input type="email" name="emel" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['emel'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">No. Telefon</label>
+            <label class="form-label">No. Telefon<span class="text-danger">*</span></label>
             <input type="text" name="telefon" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['telefon'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Tarikh Balik</label>
+            <label class="form-label">Tarikh Balik<span class="text-danger">*</span></label>
             <input type="date" name="tarikh_balik" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['tarikh_balik'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Tarikh Kembali</label>
+            <label class="form-label">Tarikh Kembali<span class="text-danger">*</span></label>
             <input type="date" name="tarikh_kembali" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['tarikh_kembali'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Destinasi</label>
+            <label class="form-label">Destinasi<span class="text-danger">*</span></label>
             <input type="text" name="destinasi" class="form-control">
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['destinasi'] ?? ''); ?>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Sebab Permohonan</label>
+            <label class="form-label">Sebab Permohonan<span class="text-danger">*</span></label>
             <textarea name="sebab" class="form-control" rows="3"></textarea>
+
+            <div class="text-danger small">
+                <?php echo htmlspecialchars($errors['sebab'] ?? ''); ?>
+            </div>
         </div>
 
         <button type="submit" name="submit" class="btn btn-primary">Submit</button>
 
-    </form>
+        </form>
 
+    </div>
+    
 </body>
 </html>
