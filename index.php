@@ -15,11 +15,7 @@ session_start();
 
     <div class="container mt-5">
 
-        <h1 class="text-center mb-4">
-            Borang Permohonan Balik Kampung
-        </h1>
-
-         <div class="text-center mb-4">
+        <div class="d-flex justify-content-end mb-4">
 
             <a href="index.php?papar=session" class="btn btn-primary">
                 Session
@@ -34,6 +30,56 @@ session_start();
             </a>
 
     </div>
+
+    <h1 class="text-center mb-4">
+            Borang Permohonan Balik Kampung
+        </h1>
+
+    <form action="proses.php" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Nama Penuh</label>
+            <input type="text" name="nama" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">No. Kad Pengenalan</label>
+            <input type="text" name="no_kp" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="emel" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">No. Telefon</label>
+            <input type="text" name="telefon" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tarikh Balik</label>
+            <input type="date" name="tarikh_balik" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tarikh Kembali</label>
+            <input type="date" name="tarikh_kembali" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Destinasi</label>
+            <input type="text" name="destinasi" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sebab Permohonan</label>
+            <textarea name="sebab" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+
+    </form>
 
 </body>
 </html>
