@@ -1,8 +1,10 @@
 <?php
 session_start();
 
-$errors = $_SESSION['errors'] ?? [];
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['old']);
 
+$errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['errors']);
 
 ?>
@@ -44,7 +46,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Nama Penuh<span class="text-danger">*</span></label>
-            <input type="text" name="nama" class="form-control">
+            <input type="text" name="nama" class="form-control" value="<?php echo htmlspecialchars($old['nama'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['nama'] ?? ''); ?>
@@ -53,7 +55,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">No. Kad Pengenalan<span class="text-danger">*</span></label>
-            <input type="text" name="no_kp" class="form-control">
+            <input type="text" name="no_kp" class="form-control" value="<?php echo htmlspecialchars($old['no_kp'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['no_kp'] ?? ''); ?>
@@ -62,7 +64,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Email<span class="text-danger">*</span></label>
-            <input type="email" name="emel" class="form-control">
+            <input type="email" name="emel" class="form-control" value="<?php echo htmlspecialchars($old['emel'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['emel'] ?? ''); ?>
@@ -71,7 +73,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">No. Telefon<span class="text-danger">*</span></label>
-            <input type="text" name="telefon" class="form-control">
+            <input type="text" name="telefon" class="form-control" value="<?php echo htmlspecialchars($old['telefon'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['telefon'] ?? ''); ?>
@@ -80,7 +82,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Tarikh Balik<span class="text-danger">*</span></label>
-            <input type="date" name="tarikh_balik" class="form-control">
+            <input type="date" name="tarikh_balik" class="form-control" value="<?php echo htmlspecialchars($old['tarikh_balik'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['tarikh_balik'] ?? ''); ?>
@@ -89,7 +91,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Tarikh Kembali<span class="text-danger">*</span></label>
-            <input type="date" name="tarikh_kembali" class="form-control">
+            <input type="date" name="tarikh_kembali" class="form-control" value="<?php echo htmlspecialchars($old['tarikh_kembali'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['tarikh_kembali'] ?? ''); ?>
@@ -98,7 +100,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Destinasi<span class="text-danger">*</span></label>
-            <input type="text" name="destinasi" class="form-control">
+            <input type="text" name="destinasi" class="form-control" value="<?php echo htmlspecialchars($old['destinasi'] ?? ''); ?>">
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['destinasi'] ?? ''); ?>
@@ -107,7 +109,7 @@ unset($_SESSION['errors']);
 
         <div class="mb-3">
             <label class="form-label">Sebab Permohonan<span class="text-danger">*</span></label>
-            <textarea name="sebab" class="form-control" rows="3"></textarea>
+            <textarea name="sebab" class="form-control" rows="3"><?php echo htmlspecialchars($old['sebab'] ?? ''); ?></textarea>
 
             <div class="text-danger small">
                 <?php echo htmlspecialchars($errors['sebab'] ?? ''); ?>
@@ -119,6 +121,6 @@ unset($_SESSION['errors']);
         </form>
 
     </div>
-    
+
 </body>
 </html>

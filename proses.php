@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama = $_POST['nama'] ?? '';
@@ -10,6 +12,58 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $tarikh_kembali = $_POST['tarikh_kembali'] ?? '';
     $destinasi = $_POST['destinasi'] ?? '';
     $sebab = $_POST['sebab'] ?? '';
+
+    $errors = [];
+
+    if ($nama == '') {
+        $errors['nama'] = "Nama penuh wajib diisi.";
+    }
+
+    if ($no_kp == '') {
+        $errors['no_kp'] = "No. kad pengenalan wajib diisi.";
+    } elseif (!preg_match('/^[0-9]{12}$/', $no_kp)) {
+        $errors['no_kp'] = "No. kad pengenalan mesti 12 digit.";
+    }
+
+    if ($emel == '') {
+        $errors['emel'] = "E-mel wajib diisi.";
+    } elseif (!filter_var($emel, FILTER_VALIDATE_EMAIL)) {
+        $errors['emel'] = "Format e-mel tidak sah.";
+    }
+
+    if ($telefon == '') {
+        $errors['telefon'] = "No. telefon wajib diisi.";
+    } elseif (!preg_match('/^[0-9]{9,11}$/', $telefon)) {
+        $errors['telefon'] = "No. telefon mesti 9 hingga 11 digit.";
+    }
+
+    if ($tarikh_balik == '') {
+        $errors['tarikh_balik'] = "Tarikh balik wajib diisi.";
+    }
+
+    if ($tarikh_kembali == '') {
+        $errors['tarikh_kembali'] = "Tarikh kembali wajib diisi.";
+    } elseif ($tarikh_balik != '' && $tarikh_kembali < $tarikh_balik) {
+        $errors['tarikh_kembali'] = "Tarikh kembali tidak boleh sebelum tarikh balik.";
+    }
+
+    if ($destinasi == '') {
+        $errors['destinasi'] = "Destinasi wajib diisi.";
+    }
+
+    if ($sebab == '') {
+        $errors['sebab'] = "Sebab permohonan wajib diisi.";
+    }
+
+    if (!empty($errors)) {
+
+        $_SESSION['errors'] = $errors;
+
+        $_SESSION['old'] = $_POST;
+
+        header("Location: index.php");
+        exit();
+    }
 
     header("Location: index.php");
     exit();
